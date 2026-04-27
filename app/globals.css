@@ -458,3 +458,200 @@
   opacity: 0;
   animation: riq-doc-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+/* Landing — slow logo spin */
+@keyframes riq-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.riq-spin-slow {
+  animation: riq-spin-slow 28s linear infinite;
+}
+
+.riq-spin-reverse {
+  animation: riq-spin-slow 38s linear infinite reverse;
+}
+
+/* Landing — gentle vertical float (combined via wrapper) */
+@keyframes riq-float {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.riq-float {
+  animation: riq-float 5.5s ease-in-out infinite;
+}
+
+/* Landing — concentric ring pulse, emanating outward */
+@keyframes riq-ring-emanate {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.05;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.riq-ring-emanate {
+  animation: riq-ring-emanate 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Landing — large CTA pulsing ring */
+@keyframes riq-cta-ring {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.riq-cta-ring {
+  animation: riq-cta-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes riq-cta-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(0, 212, 232, 0.65),
+      0 12px 50px -8px rgba(0, 212, 232, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 0 14px rgba(0, 212, 232, 0),
+      0 18px 60px -4px rgba(0, 212, 232, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+}
+
+.riq-cta-glow {
+  animation: riq-cta-glow 2.4s ease-in-out infinite;
+}
+
+/* Landing — horizontal marquee */
+@keyframes riq-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.riq-marquee {
+  animation: riq-marquee 38s linear infinite;
+}
+
+/* Landing — orbiting node */
+@keyframes riq-orbit {
+  from {
+    transform: rotate(0deg) translateX(var(--orbit-r, 180px)) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(var(--orbit-r, 180px)) rotate(-360deg);
+  }
+}
+
+.riq-orbit {
+  animation: riq-orbit var(--orbit-d, 18s) linear infinite;
+}
+
+/* Landing — beacon scan line: full-viewport down sweep, idle pause, repeat.
+   Uses vh-based translation so the beam traverses the entire screen
+   regardless of the beam element's own height. */
+@keyframes riq-beacon-sweep {
+  0% {
+    transform: translateY(-25vh);
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.9;
+  }
+  /* Active downward sweep across the full viewport (~45% of the cycle) */
+  45% {
+    transform: translateY(110vh);
+    opacity: 0.9;
+  }
+  46% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+  /* Idle pause off-screen below before re-entering at top */
+  99.9% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-25vh);
+    opacity: 0;
+  }
+}
+
+.riq-beacon-sweep {
+  animation: riq-beacon-sweep 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* Booth — hero breathe (matches booth-hook ambient pulse) */
+@keyframes riq-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.riq-breathe {
+  animation: riq-breathe 4.5s ease-in-out infinite;
+}
+
+/* Booth — arrow nudge */
+@keyframes riq-arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+.riq-arrow-nudge {
+  animation: riq-arrow-nudge 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .riq-spin-slow,
+  .riq-spin-reverse,
+  .riq-float,
+  .riq-ring-emanate,
+  .riq-cta-ring,
+  .riq-cta-glow,
+  .riq-marquee,
+  .riq-orbit,
+  .riq-beacon-sweep {
+    animation: none;
+  }
+}

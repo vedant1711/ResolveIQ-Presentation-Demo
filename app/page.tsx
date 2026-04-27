@@ -3,10 +3,13 @@
 import { useState } from "react"
 import { Landing } from "@/components/resolveiq/landing"
 import { IncidentDashboard } from "@/components/resolveiq/incident-dashboard"
+import { EngineerInbox } from "@/components/resolveiq/engineer-inbox"
+import { TicketEvent } from "@/components/resolveiq/ticket-event"
 import { KBSearchError } from "@/components/resolveiq/kb-search-error"
 import { TeamsChat } from "@/components/resolveiq/teams-chat"
 import { GapTransition } from "@/components/resolveiq/gap-transition"
 import { WarRoomCapture } from "@/components/resolveiq/warroom-capture"
+import { IncidentResolvedSummary } from "@/components/resolveiq/incident-resolved-summary"
 import { KBArticle } from "@/components/resolveiq/kb-article"
 import { Payoff } from "@/components/resolveiq/payoff"
 import { INCIDENT, TEAMS_CHAT, KB_DRAFT } from "@/lib/mock-data"
@@ -17,6 +20,8 @@ const SCREENS = {
   KB_ERROR: "kb_error",
   TEAMS_CHAOS: "teams_chaos",
   TRANSITION: "transition",
+  ENGINEER_INBOX: "engineer_inbox",
+  TICKET_EVENT: "ticket_event",
   WARROOM: "warroom",
   CLEAN_DASHBOARD: "clean_dashboard",
   KB_DRAFT: "kb_draft",
@@ -38,9 +43,14 @@ export default function Page() {
 
   const handleQuickDemo = () => {
     setDemoPath("quick")
-    // Quick path skips the trap and jumps straight into capture
-    setCurrentScreen(SCREENS.WARROOM)
+    // Quick path: show the engineer's inbox first so the audience sees
+    // the incident arrive before we drop them into the war room.
+    setCurrentScreen(SCREENS.ENGINEER_INBOX)
   }
+
+  // Inbox → Ticket detail → WarRoom Capture
+  const handleOpenIncident = () => setCurrentScreen(SCREENS.TICKET_EVENT)
+  const handleCaptureWithResolveIQ = () => setCurrentScreen(SCREENS.WARROOM)
 
   /* ---------------- Path A transitions ---------------- */
   const handleSearchKB = () => setCurrentScreen(SCREENS.KB_ERROR)
@@ -107,13 +117,19 @@ export default function Page() {
     case SCREENS.TRANSITION:
       return <GapTransition onComplete={handleTransitionComplete} />
 
+    case SCREENS.ENGINEER_INBOX:
+      return <EngineerInbox onOpenIncident={handleOpenIncident} />
+
+    case SCREENS.TICKET_EVENT:
+      return <TicketEvent onCaptureWithResolveIQ={handleCaptureWithResolveIQ} />
+
     case SCREENS.WARROOM:
       return (
         <WarRoomCapture chatMessages={TEAMS_CHAT.messages} onComplete={handleWarRoomComplete} />
       )
 
     case SCREENS.CLEAN_DASHBOARD:
-      return <IncidentDashboard variant="resolved" onReviewDraft={handleReviewDraft} />
+      return <IncidentResolvedSummary onReviewDraft={handleReviewDraft} />
 
     case SCREENS.KB_DRAFT:
       return <KBArticle articleData={KB_DRAFT.article} onPublish={handlePublish} />
