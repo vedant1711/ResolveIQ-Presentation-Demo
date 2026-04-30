@@ -12,6 +12,7 @@ import { WarRoomCapture } from "@/components/resolveiq/warroom-capture"
 import { IncidentResolvedSummary } from "@/components/resolveiq/incident-resolved-summary"
 import { KBArticle } from "@/components/resolveiq/kb-article"
 import { Payoff } from "@/components/resolveiq/payoff"
+import { QuickDemoVideo } from "@/components/resolveiq/quick-demo-video"
 import { INCIDENT, TEAMS_CHAT, KB_DRAFT } from "@/lib/mock-data"
 
 const SCREENS = {
@@ -26,6 +27,7 @@ const SCREENS = {
   CLEAN_DASHBOARD: "clean_dashboard",
   KB_DRAFT: "kb_draft",
   PAYOFF: "payoff",
+  QUICK_DEMO_VIDEO: "quick_demo_video",
 } as const
 
 type Screen = (typeof SCREENS)[keyof typeof SCREENS]
@@ -43,8 +45,12 @@ export default function Page() {
 
   const handleQuickDemo = () => {
     setDemoPath("quick")
-    // Quick path: show the engineer's inbox first so the audience sees
-    // the incident arrive before we drop them into the war room.
+    // First show the looping demo video
+    setCurrentScreen(SCREENS.QUICK_DEMO_VIDEO)
+  }
+
+  const handleContinueToInteractive = () => {
+    // Quick path interactive: show the engineer's inbox first
     setCurrentScreen(SCREENS.ENGINEER_INBOX)
   }
 
@@ -82,6 +88,9 @@ export default function Page() {
   switch (currentScreen) {
     case SCREENS.LANDING:
       return <Landing onBoothClick={handleBoothExperience} onQuickClick={handleQuickDemo} />
+
+    case SCREENS.QUICK_DEMO_VIDEO:
+      return <QuickDemoVideo onBack={handleRestart} onContinue={handleContinueToInteractive} />
 
     case SCREENS.TRAP_DASHBOARD:
       return (
